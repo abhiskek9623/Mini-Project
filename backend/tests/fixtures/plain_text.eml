@@ -1,0 +1,13 @@
+From: Alice Example <alice@example.com>
+To: Bob Example <bob@example.net>
+Reply-To: Alice Replies <replies@example.org>
+Return-Path: <bounce@example.com>
+Subject: Quarterly update
+Date: Fri, 5 Dec 2025 10:30:00 +0000
+Message-ID: <plain-123@example.com>
+Received: from mail.example.com ([192.0.2.10])
+Authentication-Results: mx.example.net; spf=pass smtp.mailfrom=example.com; dkim=pass header.d=example.com
+
+Hello Bob,
+
+This is a plain-text email.

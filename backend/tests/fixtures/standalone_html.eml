@@ -1,0 +1,10 @@
+From: HTML Sender <html@example.com>
+To: reader@example.net
+Subject: HTML-only message
+Date: Sat, 6 Dec 2025 09:15:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html>
+<html><body><h1>Welcome</h1><p>This is standalone HTML.</p></body></html>

@@ -1,0 +1,26 @@
+From: Encoding Sender <encoding@example.com>
+To: reader@example.net
+Subject: Transfer encoding test
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="encoding-boundary"
+
+--encoding-boundary
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Quoted-printable caf=C3=A9 and a line break =
+continued here.
+
+--encoding-boundary
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Seven-bit plain text body.
+
+--encoding-boundary
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Eight-bit plain text body.
+
+--encoding-boundary--
