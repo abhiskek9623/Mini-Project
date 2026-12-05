@@ -1,0 +1,18 @@
+From: =?UTF-8?B?SmFuZSBEb2U=?= <jane@example.com>
+To: support@example.net
+Subject: =?UTF-8?Q?Encoded_Subject_for_MIME?=
+MIME-Version: 1.0
+Message-ID: <multipart-456@example.com>
+Content-Type: multipart/alternative; boundary="boundary-123"
+
+--boundary-123
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+SGVsbG8gZnJvbSB0aGUgcGxhaW4gdGV4dCBwYXJ0Lg==
+--boundary-123
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PHA+SGVsbG8gZnJvbSB0aGUgSFRNTCBwYXJ0LjwvcD4=
+--boundary-123--

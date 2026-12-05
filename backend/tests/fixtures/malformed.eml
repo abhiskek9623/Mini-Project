@@ -1,0 +1,3 @@
+This is not a valid RFC 822 header section: broken body only
+
+<!DOCTYPE html><html><body><p>Unreadable but parseable</p></body></html>
