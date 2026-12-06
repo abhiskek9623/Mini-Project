@@ -2,7 +2,16 @@ from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 
 from .email_parser import MAX_RAW_EMAIL_CHARS, parse_raw_email
-from .schemas import AnalyzeRequest, AnalyzeResponse, ParsedEmail
+from .header_analyzer import analyze_headers
+from .schemas import (
+    AnalyzeRequest,
+    AnalyzeResponse,
+    Authentication,
+    Finding,
+    ParsedEmail,
+    URLResult,
+)
+from .url_analyzer import analyze_urls
 
 app = FastAPI(title="Email Forensics API")
 
@@ -22,7 +31,7 @@ async def health() -> dict[str, str]:
 
 @app.post("/analyze", response_model=AnalyzeResponse)
 async def analyze_email(request: AnalyzeRequest) -> AnalyzeResponse:
-    """Parse a raw email and return normalized fields without risk analysis."""
+    """Parse and run the currently implemented header and URL analyses."""
     raw_email = request.raw_email
 
     if len(raw_email) > MAX_RAW_EMAIL_CHARS:
@@ -39,4 +48,15 @@ async def analyze_email(request: AnalyzeRequest) -> AnalyzeResponse:
             detail=str(exc),
         ) from exc
 
-    return AnalyzeResponse(parsed=ParsedEmail(**parsed))
+    authentication, header_findings = analyze_headers(parsed)
+    urls, url_findings = analyze_urls(parsed)
+
+    return AnalyzeResponse(
+        parsed=ParsedEmail(**parsed),
+        findings=[
+            Finding(**finding)
+            for finding in header_findings + url_findings
+        ],
+        authentication=Authentication(**authentication),
+        urls=[URLResult(**url) for url in urls],
+    )

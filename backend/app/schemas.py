@@ -27,8 +27,31 @@ class ParsedEmail(BaseModel):
     html_body: str | None = None
 
 
+class Finding(BaseModel):
+    category: str
+    severity: Literal["low", "medium", "high"]
+    reason: str
+    evidence: str
+
+
+class Authentication(BaseModel):
+    spf: Literal["pass", "fail", "neutral", "none", "unavailable"] = "unavailable"
+    dkim: Literal["pass", "fail", "neutral", "none", "unavailable"] = "unavailable"
+    dmarc: Literal["pass", "fail", "neutral", "none", "unavailable"] = "unavailable"
+
+
+class URLResult(BaseModel):
+    url: str
+    suspicious: bool
+    reason: str
+    evidence: str
+
+
 class AnalyzeResponse(BaseModel):
-    """Phase 1 baseline response: parsed email information only."""
+    """Phase 2/3 response with parsed data and header/URL findings."""
 
     status: Literal["completed"] = "completed"
     parsed: ParsedEmail
+    findings: list[Finding] = Field(default_factory=list)
+    authentication: Authentication = Field(default_factory=Authentication)
+    urls: list[URLResult] = Field(default_factory=list)

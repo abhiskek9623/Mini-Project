@@ -1,0 +1,51 @@
+{
+  "dataset": {
+    "row_count": 48,
+    "class_balance": {
+      "legitimate": 24,
+      "phishing": 24
+    },
+    "missing_text_count": 0,
+    "duplicate_text_count": 0
+  },
+  "random_state": 42,
+  "test_size": 0.25,
+  "train_rows": 36,
+  "test_rows": 12,
+  "classes": [
+    "legitimate",
+    "phishing"
+  ],
+  "precision": {
+    "legitimate": 0.8,
+    "phishing": 0.7142857142857143
+  },
+  "recall": {
+    "legitimate": 0.6666666666666666,
+    "phishing": 0.8333333333333334
+  },
+  "f1": {
+    "legitimate": 0.7272727272727273,
+    "phishing": 0.7692307692307693
+  },
+  "support": {
+    "legitimate": 6,
+    "phishing": 6
+  },
+  "confusion_matrix": {
+    "labels": [
+      "legitimate",
+      "phishing"
+    ],
+    "matrix": [
+      [
+        4,
+        2
+      ],
+      [
+        1,
+        5
+      ]
+    ]
+  }
+}

@@ -13,6 +13,21 @@ in-process analysis engine\
 **Execution model:** Local development; no database or external
 threat-intelligence services in the initial release.
 
+## Canonical project documentation
+
+Before making implementation changes:
+
+1. Read [progress.md](progress.md) for overall implementation status.
+2. Read [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for sequential phase
+   requirements and exit criteria.
+3. Read the relevant file in [docs/](docs/README.md) for the module you will
+   change.
+4. Update [progress.md](progress.md), the affected module documentation, tests,
+   and public setup documentation in the same change.
+
+Do not infer current features only from `AGENTS.md`. The documentation directory
+is the canonical inventory of implemented module behavior.
+
 ------------------------------------------------------------------------
 
 ## 1. Product objective
@@ -129,6 +144,16 @@ email-threat-platform/
 ├── AGENTS.md
 ├── IMPLEMENTATION_PLAN.md
 ├── README.md
+├── progress.md
+├── docs/
+│   ├── README.md
+│   ├── api.md
+│   ├── email-parser.md
+│   ├── header-analyzer.md
+│   ├── url-analyzer.md
+│   ├── ml-training.md
+│   ├── frontend.md
+│   └── testing.md
 ├── frontend/
 │   ├── app/
 │   │   ├── page.tsx

@@ -1,0 +1,49 @@
+text,label
+"Hello team, the quarterly meeting is scheduled for Thursday at 10 AM. Please review the agenda before the call.",legitimate
+"Your monthly invoice is available in the customer portal. Sign in with your normal account details.",legitimate
+"The project repository is updated. You can review the latest changes when convenient.",legitimate
+"Reminder: bring your laptop to the workshop tomorrow. No action is required outside the calendar.",legitimate
+"Thanks for attending today's training session. The slides are attached for reference.",legitimate
+"Your package has been delivered to the front desk. Here is the tracking number for your records.",legitimate
+"Please confirm whether Tuesday afternoon works for the team retrospective.",legitimate
+"A document was shared with you by Maya for review. Open it in your normal workspace.",legitimate
+"The library will close at 6 PM on Friday. Please return borrowed items by then.",legitimate
+"Your account statement is ready. Log in through the official customer site.",legitimate
+"Dinner reservation confirmed for 7 PM on Saturday. We look forward to seeing you.",legitimate
+"The design review notes are available from the team folder. No credentials are needed.",legitimate
+"This is a friendly reminder that your benefits enrollment window ends next month.",legitimate
+"The school newsletter includes dates for parent-teacher conferences.",legitimate
+"Your software license renews automatically. Update billing only if you changed payment information.",legitimate
+"The committee meeting agenda is attached. Questions can be sent to the coordinator.",legitimate
+"Please submit your timesheet by Friday. Contact payroll if any entry needs correction.",legitimate
+"A colleague invited you to edit a shared document. Review the invitation in your workspace.",legitimate
+"The museum sent confirmation of your ticket purchase. Save this email with your records.",legitimate
+"We received your support request. A representative will reply during normal business hours.",legitimate
+"Weather information for tomorrow's outdoor event is included below.",legitimate
+"Your printer order has shipped. Tracking details are provided for convenience.",legitimate
+"The conference schedule has been published. Choose sessions through the event program.",legitimate
+"Please read the policy update and send feedback before the end of the month.",legitimate
+"Urgent: verify your password immediately or your account will be suspended within two hours.",phishing
+"Your bank account will close today. Send your login and OTP to keep it open.",phishing
+"Congratulations, claim your gift card now. Enter card details and password at this link.",phishing
+"Security alert: confirm your identity and provide the one-time code sent to your phone.",phishing
+"Invoice overdue and payment required now. Send bank details or face legal action.",phishing
+"Your payroll deposit failed. Click the link and enter your bank password to restore it.",phishing
+"Action required: your email storage is full. Verify credentials before midnight.",phishing
+"You received a confidential package fee. Pay the invoice immediately using a gift card.",phishing
+"Reset your account within 30 minutes or lose access permanently. Reply with your password.",phishing
+"Tax refund waiting: provide full account number and social security information to receive it.",phishing
+"Your subscription was suspended due to unusual activity. Confirm credit card and OTP now.",phishing
+"We detected unauthorized access. Send your username password and verification code immediately.",phishing
+"Complete this urgent identity check and disclose sensitive personal information.",phishing
+"Payment is pending. Transfer funds today or your service will be terminated.",phishing
+"Your prize is ready but only if you reply within one hour with banking credentials.",phishing
+"Account closure notice: validate all security questions and provide the password reset code.",phishing
+"Respond now with your credit card number to prevent an immediate invoice penalty.",phishing
+"The attached form requests social security details and must be returned today.",phishing
+"Your benefits claim needs verification. Enter the password and one-time passcode.",phishing
+"Wire payment required for a final tax refund. Do not contact your administrator.",phishing
+"Executive request: purchase gift cards and send the codes privately before the meeting.",phishing
+"Your cloud account is locked. Email your credentials to the address below to unlock it.",phishing
+"Immediate password confirmation is mandatory after a suspicious sign-in alert.",phishing
+"Final notice: pay the overdue invoice or your account will be closed at 5 PM.",phishing

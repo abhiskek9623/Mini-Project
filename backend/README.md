@@ -1,6 +1,9 @@
 # Email Forensics Backend
 
-FastAPI backend for local email parsing and future analysis phases.
+FastAPI backend for local email parsing and Phase 2/3 header and URL analysis.
+Phase 4 provides a reproducible local TF-IDF and Logistic Regression training pipeline.
+
+Implementation details are maintained in [../docs/](../docs/README.md).
 
 ## Setup
 
@@ -39,28 +42,25 @@ Request:
 }
 ```
 
-Success response:
+Success response shape:
 
 ```json
 {
   "status": "completed",
-  "parsed": {
-    "from_address": "sender@example.com",
-    "to_address": "recipient@example.net",
-    "reply_to": null,
-    "return_path": null,
-    "subject": "Example",
-    "date": null,
-    "message_id": null,
-    "received": [],
-    "authentication_results": [],
-    "plain_text_body": "Email body",
-    "html_body": null
-  }
+  "parsed": {},
+  "findings": [],
+  "authentication": {
+    "spf": "unavailable",
+    "dkim": "unavailable",
+    "dmarc": "unavailable"
+  },
+  "urls": []
 }
 ```
 
-This Phase 1 endpoint parses and normalizes email content only. It does not assess threats, extract URLs, inspect headers for verdicts, or run NLP or ML analysis.
+`parsed` contains the normalized email fields. `findings` contains available
+header and URL findings. This endpoint does not assess a final threat score,
+run live NLP/ML analysis, or make network requests.
 
 ## Input limit
 
@@ -73,3 +73,13 @@ cd backend
 .\.venv\Scripts\Activate.ps1
 python -m pytest tests -v
 ```
+
+## Phase 4 model training
+
+```powershell
+python ml\prepare_dataset.py
+python ml\train_model.py
+```
+
+See [ml/README.md](ml/README.md) for the dataset, labels, preprocessing, metrics,
+and limitations. Training artifacts are generated locally under `backend/ml/`.

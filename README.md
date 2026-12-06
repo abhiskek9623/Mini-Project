@@ -1,6 +1,6 @@
 # AI-Powered Email Threat Detection and Forensic Intelligence Platform
 
-Local academic prototype using Next.js + TypeScript, Tailwind CSS, and a FastAPI backend. This repository is currently at Phase 1: the frontend remains an independently runnable Phase 0 shell, while the backend accepts raw email text for parsing.
+Local academic prototype using Next.js + TypeScript, Tailwind CSS, and a FastAPI backend. The repository now implements Phases 0–4: the backend parses raw email text, analyzes headers and static URLs, and provides a reproducible TF-IDF/Logistic Regression training pipeline.
 
 ## Prerequisites
 
@@ -52,7 +52,7 @@ http://localhost:3000
 
 The frontend development server must remain running while viewing the application. The Phase 0 Analyze Email button is intentionally not connected to the backend.
 
-## Phase 1 API
+## Current `/analyze` API
 
 Send the complete raw email to `POST http://127.0.0.1:8000/analyze`:
 
@@ -62,9 +62,20 @@ Send the complete raw email to `POST http://127.0.0.1:8000/analyze`:
 }
 ```
 
-The response contains normalized parsed fields under `parsed`. It is a parsing result, not a threat verdict.
+The response contains normalized parsed fields under `parsed`, supplied authentication results, header findings, and extracted URLs. It is not a threat verdict.
 
 More details and examples are in `backend/README.md`.
+
+## Documentation
+
+- [Project progress](progress.md)
+- [Implementation documentation index](docs/README.md)
+- [API documentation](docs/api.md)
+- [Agent and engineering instructions](AGENTS.md)
+- [Implementation plan](IMPLEMENTATION_PLAN.md)
+
+Start with [progress.md](progress.md) for overall status and the
+`docs/` directory for feature-specific implementation details.
 
 ## Backend tests
 
@@ -82,8 +93,11 @@ Press `Ctrl+C` in each server terminal.
 
 - Phase 0 frontend and backend skeleton
 - Phase 1 raw-email parsing and `POST /analyze`
+- Phase 2 header and sender analysis
+- Phase 3 static URL extraction and inspection
+- Phase 4 labeled dataset and ML model training
 - No database or external service
 - No frontend API integration yet
-- No header verdict, URL analysis, NLP, ML, or threat scoring
+- No live NLP integration or threat scoring yet
 
 See `AGENTS.md` and `IMPLEMENTATION_PLAN.md` for mandatory architecture and scope rules.
