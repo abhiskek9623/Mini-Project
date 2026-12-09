@@ -63,6 +63,8 @@ python ml\train_model.py
 
 ## Live integration status
 
-The artifact is trained and loadable. Live loading in FastAPI startup, hybrid
-rule-based phrases, and model prediction in `/analyze` are Phase 5 work and are
-not implemented yet.
+The artifact is trained, loadable, and integrated via FastAPI startup lifespan in
+[backend/app/main.py](../backend/app/main.py) and
+[backend/app/nlp_analyzer.py](../backend/app/nlp_analyzer.py). Missing artifacts
+gracefully fall back to `ml_prediction: "unavailable"` while rule-based analysis
+continues.

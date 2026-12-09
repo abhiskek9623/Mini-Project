@@ -1,20 +1,59 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #f4f4f5;
-  --foreground: #18181b;
+  --desk-bg: #f6f5f1;
+  --desk-surface: #ffffff;
+  --desk-surface-muted: #f0eee8;
+  --desk-border: #dcd8ce;
+  --desk-ink: #171717;
+  --desk-ink-muted: #52525b;
+}
+
+.dark {
+  --desk-bg: #0f1216;
+  --desk-surface: #171b22;
+  --desk-surface-muted: #1e242d;
+  --desk-border: #2c3440;
+  --desk-ink: #f4f4f5;
+  --desk-ink-muted: #a1a1aa;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--desk-bg);
+  --color-foreground: var(--desk-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+html,
 body {
   margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  background: var(--desk-bg);
+  color: var(--desk-ink);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+@keyframes deskReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.desk-reveal {
+  animation: deskReveal 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-reveal,
+  .animate-spin {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -15,6 +15,7 @@ def test_reply_to_mismatch_and_authentication_results() -> None:
 
     assert authentication == {"spf": "pass", "dkim": "fail", "dmarc": "none"}
     assert any("Reply-To differs" in finding["reason"] for finding in findings)
+    assert any("DKIM failure" in finding["reason"] for finding in findings)
 
 
 def test_matching_sender_and_missing_authentication_are_not_failures() -> None:

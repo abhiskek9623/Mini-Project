@@ -34,7 +34,8 @@ The analyzer reads only the pasted `Authentication-Results` header and normalize
 - `unavailable`
 
 Missing authentication evidence is `unavailable` and is never converted into a
-failure finding.
+failure finding. When `Authentication-Results` explicitly reports `fail` for SPF,
+DKIM, or DMARC, a high-severity finding is emitted citing the pasted header.
 
 ## Output
 

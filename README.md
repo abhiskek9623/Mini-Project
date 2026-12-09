@@ -1,14 +1,14 @@
 # AI-Powered Email Threat Detection and Forensic Intelligence Platform
 
-Local academic prototype using Next.js + TypeScript, Tailwind CSS, and a FastAPI backend. The repository now implements Phases 0–4: the backend parses raw email text, analyzes headers and static URLs, and provides a reproducible TF-IDF/Logistic Regression training pipeline.
+Local academic prototype using Next.js + TypeScript, Tailwind CSS, and a FastAPI backend. All analysis runs locally without a database or external threat-intelligence APIs.
 
 ## Prerequisites
 
-- Python 3.11 or newer
+- Python 3.12 (recommended for prebuilt scikit-learn wheels on Windows)
 - Node.js 20.9 or newer
 - npm
 
-## Backend setup
+## Backend setup and run
 
 From the repository root:
 
@@ -18,53 +18,52 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-```
-
-Run the backend:
-
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Verify the health endpoint:
+Verify the health endpoint at `http://127.0.0.1:8000/health`.
 
-```text
-http://127.0.0.1:8000/health
-```
+## Frontend setup and run
 
-## Frontend setup
-
-From the repository root:
+In a second terminal from the repository root:
 
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open:
+Open `http://localhost:3000` in your browser.
 
-```text
-http://localhost:3000
+## End-to-end usage
+
+1. Open `http://localhost:3000` (configure `NEXT_PUBLIC_API_URL` if the backend runs on a different URL; defaults to `http://127.0.0.1:8000`).
+2. Paste a complete raw email (headers, subject, and body) or click **Load Ordinary Sample** / **Load Suspicious Sample**, then click **Analyze Email** (or press `Ctrl/Cmd + Enter`).
+3. Review the Examination Overview, header-reported **Delivery Path Timeline**, supplied SPF/DKIM/DMARC statuses, filterable findings with expandable evidence, statically inspected URLs with copy buttons, and collapsible raw headers/body.
+4. Click **Analyze Another Email** or **Clear** to reset, or toggle **Dark Desk** / **Light Desk** in the header.
+
+## Verification commands
+
+Backend tests (from `backend/`):
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -v
 ```
 
-The frontend development server must remain running while viewing the application. The Phase 0 Analyze Email button is intentionally not connected to the backend.
+Frontend build and lint (from `frontend/`):
 
-## Current `/analyze` API
-
-Send the complete raw email to `POST http://127.0.0.1:8000/analyze`:
-
-```json
-{
-  "raw_email": "From: sender@example.com\nSubject: Example\n\nEmail body"
-}
+```powershell
+npm run build
+npm run lint
 ```
 
-The response contains normalized parsed fields under `parsed`, supplied authentication results, header findings, and extracted URLs. It is not a threat verdict.
+## Known limitations
 
-More details and examples are in `backend/README.md`.
+- **Synthetic ML corpus:** The local TF-IDF + Logistic Regression model is trained on a small 48-example synthetic dataset (`backend/ml/dataset.csv`) for academic demonstration. Its predictions are heuristic indicators and do not generalize as production accuracy.
+- **No live DNS or reputation lookups:** SPF, DKIM, and DMARC statuses are read solely from pasted `Authentication-Results` headers (`unavailable` when missing) and are not independently verified.
+- **Static URL inspection only:** Extracted URLs are never fetched, resolved, or crawled.
+- **Investigation support only:** Scores and findings do not prove maliciousness, identify an attacker, or determine physical location.
+- **No persistence or file upload:** Emails are pasted directly and processed in memory without database storage, `.eml` upload, or PDF export.
 
 ## Documentation
 
@@ -73,31 +72,3 @@ More details and examples are in `backend/README.md`.
 - [API documentation](docs/api.md)
 - [Agent and engineering instructions](AGENTS.md)
 - [Implementation plan](IMPLEMENTATION_PLAN.md)
-
-Start with [progress.md](progress.md) for overall status and the
-`docs/` directory for feature-specific implementation details.
-
-## Backend tests
-
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-python -m pytest tests -v
-```
-
-## Stop local servers
-
-Press `Ctrl+C` in each server terminal.
-
-## Current scope
-
-- Phase 0 frontend and backend skeleton
-- Phase 1 raw-email parsing and `POST /analyze`
-- Phase 2 header and sender analysis
-- Phase 3 static URL extraction and inspection
-- Phase 4 labeled dataset and ML model training
-- No database or external service
-- No frontend API integration yet
-- No live NLP integration or threat scoring yet
-
-See `AGENTS.md` and `IMPLEMENTATION_PLAN.md` for mandatory architecture and scope rules.

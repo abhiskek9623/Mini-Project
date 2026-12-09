@@ -1,7 +1,6 @@
 # Email Forensics Backend
 
-FastAPI backend for local email parsing and Phase 2/3 header and URL analysis.
-Phase 4 provides a reproducible local TF-IDF and Logistic Regression training pipeline.
+FastAPI backend for local raw-email parsing, header inspection, static URL analysis, hybrid NLP content analysis (rule-based + TF-IDF/Logistic Regression), and explainable heuristic threat scoring.
 
 Implementation details are maintained in [../docs/](../docs/README.md).
 
@@ -14,6 +13,8 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
+Note: Python 3.12+ (with prebuilt `scikit-learn==1.6.1` wheels) is recommended on Windows.
+
 ## Run
 
 ```powershell
@@ -22,17 +23,15 @@ cd backend
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-## Health endpoint
+## Endpoints
 
-`GET /health`
+### `GET /health`
 
 ```json
 {"status": "ok"}
 ```
 
-## Phase 1 parse endpoint
-
-`POST /analyze`
+### `POST /analyze`
 
 Request:
 
@@ -42,25 +41,7 @@ Request:
 }
 ```
 
-Success response shape:
-
-```json
-{
-  "status": "completed",
-  "parsed": {},
-  "findings": [],
-  "authentication": {
-    "spf": "unavailable",
-    "dkim": "unavailable",
-    "dmarc": "unavailable"
-  },
-  "urls": []
-}
-```
-
-`parsed` contains the normalized email fields. `findings` contains available
-header and URL findings. This endpoint does not assess a final threat score,
-run live NLP/ML analysis, or make network requests.
+Returns `score`, `classification`, `summary`, `reasons`, `score_breakdown`, `parsed`, `findings`, `authentication`, `urls`, and `content_analysis`.
 
 ## Input limit
 
@@ -74,7 +55,7 @@ cd backend
 python -m pytest tests -v
 ```
 
-## Phase 4 model training
+## Model training
 
 ```powershell
 python ml\prepare_dataset.py
@@ -82,4 +63,4 @@ python ml\train_model.py
 ```
 
 See [ml/README.md](ml/README.md) for the dataset, labels, preprocessing, metrics,
-and limitations. Training artifacts are generated locally under `backend/ml/`.
+and limitations. Training artifacts are stored locally under `backend/ml/`.

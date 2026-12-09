@@ -64,4 +64,23 @@ def analyze_headers(parsed_email: dict[str, object]) -> tuple[dict[str, Authenti
         "dkim": _authentication_status(auth_results, "dkim"),
         "dmarc": _authentication_status(auth_results, "dmarc"),
     }
+
+    for mechanism in ("spf", "dkim", "dmarc"):
+        status_value = authentication[mechanism]
+        if status_value == "fail":
+            pattern = re.compile(rf"\b{mechanism}\s*=\s*fail\b", re.IGNORECASE)
+            matching_evidence = next(
+                (result for result in auth_results if pattern.search(result)),
+                "; ".join(auth_results),
+            )
+            findings.append({
+                "category": "Header Analysis",
+                "severity": "high",
+                "reason": (
+                    f"Supplied Authentication-Results header reports {mechanism.upper()} failure "
+                    "(copied from pasted headers, not independently verified via DNS)."
+                ),
+                "evidence": matching_evidence,
+            })
+
     return authentication, findings

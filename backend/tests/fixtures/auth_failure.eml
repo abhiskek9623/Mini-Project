@@ -1,0 +1,6 @@
+From: Billing <billing@vendor.example>
+To: Accounts <accounts@company.example>
+Subject: Invoice overdue payment notice
+Authentication-Results: mx.company.example; spf=fail smtp.mailfrom=vendor.example; dkim=pass header.d=vendor.example
+
+Invoice overdue and payment required now. Send bank details or wire payment today.

@@ -13,9 +13,9 @@ python ml\train_model.py
 
 Current evidence:
 
-- 24 backend tests passed
-- parser, API, header, URL, and model artifact tests pass
-- test suite is expected to emit only dependency/deprecation warnings
+- 43 backend tests passed (parser, header, URL, ML model artifact, hybrid NLP, threat scorer, API, and end-to-end scenarios)
+- includes checks confirming no outbound network calls and no logging of raw email bodies
+- test suite emits only a Starlette/AnyIO deprecation warning
 
 ## Frontend
 
@@ -29,9 +29,8 @@ npm run lint
 
 Current evidence:
 
-- production build passes
-- lint passes with one unused `Image` import warning in
-  [frontend/app/page.tsx](../frontend/app/page.tsx)
+- production build passes (`next build`)
+- ESLint passes with 0 errors and 0 warnings
 
 ## Phase-level verification
 

@@ -1,0 +1,12 @@
+From: Security Desk <alerts@bank-portal.example>
+Reply-To: Account Support <verify@external-help.example>
+Return-Path: <bounce@mailer-relay.example>
+Subject: Urgent: Account suspended within 2 hours
+Date: Mon, 08 Dec 2026 10:15:00 +0000
+Authentication-Results: mx.example; spf=fail; dkim=fail; dmarc=fail
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>Urgent: your bank account will be suspended within 2 hours due to unusual activity.</p>
+<p>Verify your password and one-time code immediately to restore access:</p>
+<p><a href="http://203.0.113.10/login">https://bank-portal.example/account</a></p>

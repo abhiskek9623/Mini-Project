@@ -1,0 +1,11 @@
+From: Maya Patel <maya@company.example>
+To: Engineering Team <team@company.example>
+Subject: Quarterly architecture review agenda
+Date: Mon, 08 Dec 2026 09:30:00 +0000
+Message-ID: <agenda-001@company.example>
+Authentication-Results: mx.company.example; spf=pass; dkim=pass; dmarc=pass
+
+Hello team,
+
+The quarterly meeting is scheduled for Thursday at 10 AM.
+Please review the agenda before the call: https://company.example/agenda

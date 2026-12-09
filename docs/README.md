@@ -10,7 +10,9 @@ prototype. [../progress.md](../progress.md) summarizes overall phase status.
 - [Header analyzer](header-analyzer.md)
 - [URL analyzer](url-analyzer.md)
 - [ML dataset and training](ml-training.md)
-- [Frontend shell](frontend.md)
+- [Hybrid NLP analyzer](nlp-analyzer.md)
+- [Threat scoring and orchestration](threat-scoring.md)
+- [Frontend](frontend.md)
 - [Testing and verification](testing.md)
 
 ## Documentation rules
