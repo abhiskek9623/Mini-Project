@@ -13,21 +13,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Email Forensics — Examination Desk",
-  description:
-    "Local academic prototype for raw email inspection, header/authentication review, static URL analysis, and explainable threat indicators.",
+  title: "Email Forensics",
+  description: "Local email threat detection and forensic intelligence prototype",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--desk-bg)] text-[var(--desk-ink)] selection:bg-amber-200 selection:text-zinc-950 dark:selection:bg-amber-800 dark:selection:text-white">
-        {children}
-      </body>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',t?t==='dark':true)}catch(e){}",
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
